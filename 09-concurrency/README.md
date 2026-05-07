@@ -12,6 +12,53 @@ Los servicios backend suelen esperar red, disco, bases de datos o colas. Poder c
 
 Úsalo cuando tengas tareas independientes, IO paralelo, workers, timeouts o recursos compartidos que necesiten sincronización.
 
+## Qué vas a aprender aquí
+
+En este módulo vas a reconocer la sintaxis básica de concurrencia en Go:
+
+- lanzar goroutines con `go`
+- enviar y recibir datos con channels
+- coordinar con `select`
+- esperar grupos con `WaitGroup`
+- proteger estado con `mutex`
+
+## Sintaxis clave
+
+```go
+results := make(chan string)
+
+go func() {
+	results <- "pedido procesado"
+}()
+
+message := <-results
+fmt.Println(message)
+```
+
+Qué debes notar:
+
+- `go` lanza una función concurrentemente.
+- `make(chan string)` crea un channel de `string`.
+- `results <- "..."` envía un valor.
+- `message := <-results` recibe un valor.
+
+## `select` y sincronización
+
+```go
+select {
+case msg := <-results:
+	fmt.Println(msg)
+case <-time.After(2 * time.Second):
+	fmt.Println("timeout")
+}
+```
+
+Ideas importantes:
+
+- `select` espera varios canales al mismo tiempo.
+- `time.After` se usa mucho para timeouts simples.
+- Si varias goroutines comparten memoria, necesitas sincronización explícita.
+
 ## Buenas prácticas
 
 - Empieza simple: una goroutine y un channel suelen bastar.

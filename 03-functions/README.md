@@ -12,6 +12,60 @@ Sin funciones, `main` crecería demasiado rápido. Las funciones permiten dar no
 
 Úsalas cuando una pieza de lógica tenga una responsabilidad clara: calcular totales, validar inputs, mapear datos o coordinar un flujo pequeño.
 
+## Qué vas a aprender aquí
+
+En este módulo vas a practicar la forma idiomática de declarar y usar funciones en Go:
+
+- parámetros tipados
+- valores de retorno
+- retornos múltiples
+- funciones anónimas
+- closures que capturan estado
+
+## Sintaxis clave
+
+```go
+func subtotal(price float64, quantity int) float64 {
+	return price * float64(quantity)
+}
+
+func splitEmail(email string) (string, string) {
+	parts := strings.Split(email, "@")
+	return parts[0], parts[1]
+}
+```
+
+Qué debes notar:
+
+- El tipo va después del nombre del parámetro.
+- El tipo de retorno va después de los parámetros.
+- Una función puede devolver más de un valor.
+- La conversión `float64(quantity)` es explícita; Go no convierte tipos numéricos automáticamente.
+
+## Funciones anónimas y closures
+
+```go
+normalize := func(name string) string {
+	return strings.TrimSpace(strings.ToLower(name))
+}
+
+func nextTicketGenerator() func() int {
+	next := 1
+
+	return func() int {
+		id := next
+		next++
+		return id
+	}
+}
+```
+
+Ideas importantes:
+
+- Una función anónima puede guardarse en una variable.
+- Una closure recuerda variables de su entorno, como `next`.
+- Esto sirve para factories pequeñas, contadores o configuración localizada.
+
 ## Buenas prácticas
 
 - Haz funciones pequeñas y con un solo propósito.

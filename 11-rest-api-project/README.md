@@ -12,6 +12,54 @@ La mayoría de usos profesionales de Go están cerca de APIs, workers y servicio
 
 Cuando quieras construir un servicio HTTP sencillo, bien organizado y fácil de extender antes de adoptar frameworks más pesados.
 
+## Qué vas a aprender aquí
+
+En este módulo vas a leer la sintaxis básica de una API en Go:
+
+- handlers HTTP
+- rutas con `http.ServeMux`
+- lectura y escritura de JSON
+- códigos de estado
+- middleware simple
+
+## Sintaxis clave
+
+```go
+func healthHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(map[string]string{
+		"status": "ok",
+	})
+}
+```
+
+Qué debes notar:
+
+- Un handler recibe `http.ResponseWriter` y `*http.Request`.
+- Las cabeceras se configuran antes de escribir la respuesta.
+- `json.NewEncoder(w).Encode(...)` serializa directamente al response.
+
+## Routing y middleware
+
+```go
+mux := http.NewServeMux()
+mux.HandleFunc("GET /health", healthHandler)
+
+func logging(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		log.Printf("%s %s", r.Method, r.URL.Path)
+		next.ServeHTTP(w, r)
+	})
+}
+```
+
+Ideas importantes:
+
+- `ServeMux` moderno permite patrones como `GET /health`.
+- El middleware envuelve handlers sin duplicar lógica.
+- Go resuelve mucho con la librería estándar antes de necesitar frameworks.
+
 ## Buenas prácticas
 
 - Mantén los handlers pequeños.
@@ -47,7 +95,7 @@ Los handlers manejan requests. El middleware agrega comportamiento alrededor del
 
 ### Estructura limpia
 
-`cmd/` inicia la app, `internal/` guarda detalles internos y los handlers coordinan entrada/salida.
+`cmd/` inicia la app, `internal/` guarda detalles internos y los handlers coordinan entrada y salida.
 
 ## Ejemplos
 

@@ -3,10 +3,10 @@ package main
 import "fmt"
 
 func main() {
-	userName := "Mila"
+	userName := "Renner"
 	role := "operator"
 	isActive := true
 
 	// TODO: imprime un mensaje de bienvenida con estos valores.
-	fmt.Println(userName, role, isActive)
+	fmt.Println("Bienvenido,", userName, "tu rol es", role, "y estás activo:", isActive)
 }

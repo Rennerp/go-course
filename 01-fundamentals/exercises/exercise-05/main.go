@@ -12,5 +12,7 @@ func main() {
 	customerVIP := true
 
 	// TODO: calcula el total y muestra un resumen de checkout.
-	fmt.Println(orderID, productName, quantity, unitPrice, shippingCost, customerVIP)
+	total := float64(quantity) * unitPrice
+
+	fmt.Printf("Producto: %s\nOrderID: %s\nTotal: %.2f\nStatus VIP: %t", productName, orderID, total, customerVIP)
 }

@@ -9,5 +9,5 @@ func main() {
 	isFrozen := false
 
 	// TODO: imprime un resumen legible del estado de la cuenta.
-	fmt.Println(accountType, balance, isFrozen)
+	fmt.Printf("Account type: %s\nBalance: %.2f\nFrozen: %t\n", accountType, balance, isFrozen)
 }

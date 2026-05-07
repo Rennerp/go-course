@@ -12,6 +12,67 @@ Las pruebas reducen regresiones, documentan comportamiento esperado y dan confia
 
 Úsalo para lógica de negocio, normalización de datos, handlers HTTP, integración entre componentes y puntos críticos de rendimiento.
 
+## Qué vas a aprender aquí
+
+En este módulo vas a reconocer la sintaxis mínima para probar código Go:
+
+- funciones de test con `testing.T`
+- table-driven tests
+- benchmarks con `testing.B`
+- dobles simples basados en interfaces
+
+## Sintaxis clave
+
+```go
+func TestSubtotal(t *testing.T) {
+	got := Subtotal(10, 3)
+	want := 30.0
+
+	if got != want {
+		t.Fatalf("got %v, want %v", got, want)
+	}
+}
+```
+
+Qué debes notar:
+
+- El archivo debe terminar en `_test.go`.
+- El nombre de la función empieza por `Test`.
+- El parámetro `t *testing.T` te permite fallar el test y reportar mensajes.
+
+## Table-driven tests y benchmarks
+
+```go
+func TestNormalize(t *testing.T) {
+	tests := []struct {
+		input string
+		want  string
+	}{
+		{input: "  Go  ", want: "go"},
+		{input: "API", want: "api"},
+	}
+
+	for _, tc := range tests {
+		got := Normalize(tc.input)
+		if got != tc.want {
+			t.Fatalf("input %q: got %q, want %q", tc.input, got, tc.want)
+		}
+	}
+}
+
+func BenchmarkNormalize(b *testing.B) {
+	for i := 0; i < b.N; i++ {
+		Normalize("  Go API  ")
+	}
+}
+```
+
+Ideas importantes:
+
+- Los table-driven tests reducen repetición y facilitan agregar casos.
+- Los benchmarks se ejecutan muchas veces con `b.N`.
+- En Go, un mock sencillo suele ser un `struct` que implementa una interfaz pequeña.
+
 ## Buenas prácticas
 
 - Escribe pruebas pequeñas y legibles.

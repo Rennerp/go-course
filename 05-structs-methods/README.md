@@ -6,11 +6,74 @@ Un `struct` agrupa datos relacionados. Los métodos permiten asociar comportamie
 
 ## Por qué existe
 
-En backend modelamos entidades del dominio todo el tiempo: usuarios, productos, pedidos, carritos, facturas. Los structs hacen ese modelado explícito y fácil de mantener.
+En backend modelamos entidades del dominio todo el tiempo: usuarios, productos, pedidos, carritos y facturas. Los structs hacen ese modelado explícito y fácil de mantener.
 
 ## Cuándo usarlo
 
 Usa structs cuando varios campos juntos representen una sola idea de negocio. Usa métodos cuando una operación pertenezca naturalmente a ese dato.
+
+## Qué vas a aprender aquí
+
+En este módulo vas a ver cómo modelar datos y comportamiento en Go:
+
+- declaración de structs
+- creación de valores con literales
+- métodos con receiver por valor
+- métodos con receiver por puntero
+- composición entre tipos
+
+## Sintaxis clave
+
+```go
+type Product struct {
+	Name  string
+	Price float64
+	Stock int
+}
+
+func (p Product) IsAvailable() bool {
+	return p.Stock > 0
+}
+
+func (p *Product) AddStock(units int) {
+	p.Stock += units
+}
+```
+
+Qué debes notar:
+
+- Un `struct` agrupa campos con tipos explícitos.
+- El receiver aparece entre `func` y el nombre del método.
+- `Product` usa receiver por valor.
+- `*Product` usa receiver por puntero y puede modificar estado.
+
+## Literales y composición
+
+```go
+type Address struct {
+	City    string
+	Country string
+}
+
+type Customer struct {
+	Name    string
+	Address Address
+}
+
+customer := Customer{
+	Name: "Mila",
+	Address: Address{
+		City:    "Auckland",
+		Country: "NZ",
+	},
+}
+```
+
+Ideas importantes:
+
+- Los literales con nombres de campo son claros y seguros.
+- La composición sustituye muchas necesidades de herencia.
+- Un struct puede contener otros structs como parte natural del dominio.
 
 ## Buenas prácticas
 

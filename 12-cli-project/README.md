@@ -12,6 +12,53 @@ Go es excelente para herramientas internas, automatizaciones, utilidades de sopo
 
 Cuando necesites automatizar tareas, procesar archivos, generar reportes o exponer una utilidad de desarrollo o soporte.
 
+## Qué vas a aprender aquí
+
+En este módulo vas a reconocer la sintaxis básica para construir herramientas de terminal en Go:
+
+- flags con `flag`
+- argumentos posicionales
+- lectura y escritura de archivos
+- salida de errores clara para usuario final
+
+## Sintaxis clave
+
+```go
+name := flag.String("name", "guest", "user name")
+verbose := flag.Bool("verbose", false, "show detailed output")
+
+flag.Parse()
+
+args := flag.Args()
+fmt.Println(*name, *verbose, args)
+```
+
+Qué debes notar:
+
+- `flag.String` y `flag.Bool` devuelven punteros.
+- `flag.Parse()` procesa los argumentos recibidos por la CLI.
+- `flag.Args()` deja los argumentos posicionales que no son flags.
+
+## Archivos y errores
+
+```go
+content, err := os.ReadFile("orders.txt")
+if err != nil {
+	return fmt.Errorf("cannot read input file: %w", err)
+}
+
+err = os.WriteFile("report.txt", content, 0644)
+if err != nil {
+	return fmt.Errorf("cannot write report: %w", err)
+}
+```
+
+Ideas importantes:
+
+- La librería estándar cubre gran parte de lo que una CLI necesita.
+- Una buena CLI falla temprano y devuelve mensajes accionables.
+- Conviene separar parsing de entrada y lógica de negocio.
+
 ## Buenas prácticas
 
 - Usa `flag` para opciones simples.

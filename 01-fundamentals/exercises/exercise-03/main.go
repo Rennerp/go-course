@@ -9,5 +9,8 @@ func main() {
 	var timeoutSeconds float64
 
 	// TODO: imprime cada zero value con una etiqueta clara.
-	fmt.Println(host, port, useTLS, timeoutSeconds)
+	fmt.Printf("Host %q\n", host)
+	fmt.Printf("Port %v\n ", port)
+	fmt.Printf("useTLS %v\n", useTLS)
+	fmt.Printf("Timeout %v\n", timeoutSeconds)
 }

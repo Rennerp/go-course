@@ -12,6 +12,63 @@ A medida que un proyecto crece, un solo archivo o paquete deja de ser suficiente
 
 Cuando tu aplicación tenga varias responsabilidades: configuración, dominio, acceso a datos, handlers HTTP, servicios o utilidades compartidas.
 
+## Qué vas a aprender aquí
+
+En este módulo vas a conectar sintaxis de archivos con estructura de proyecto:
+
+- cómo se declara un paquete
+- cómo se importan otros paquetes
+- cómo se exportan símbolos
+- qué papel cumple `go.mod`
+- cuándo usar `internal/` y `cmd/`
+
+## Sintaxis clave
+
+```go
+package config
+
+type Settings struct {
+	Port int
+	Env  string
+}
+
+func Default() Settings {
+	return Settings{
+		Port: 8080,
+		Env:  "dev",
+	}
+}
+```
+
+Qué debes notar:
+
+- Cada archivo empieza con `package nombre`.
+- `Settings` y `Default` empiezan con mayúscula, así que son exportados.
+- Un identificador en minúscula solo es visible dentro del paquete.
+
+## Imports y módulo
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"go-course/08-packages-modules/examples/basic/config"
+)
+
+func main() {
+	settings := config.Default()
+	fmt.Println(settings.Port)
+}
+```
+
+Ideas importantes:
+
+- El path de import sale del nombre del módulo y su estructura interna.
+- `main` ensambla piezas de otros paquetes.
+- `internal/` sirve para impedir imports desde fuera del árbol permitido.
+
 ## Buenas prácticas
 
 - Usa `go.mod` desde el inicio.

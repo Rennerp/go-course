@@ -14,6 +14,61 @@ En backend casi todo se procesa en lotes o colecciones: usuarios, productos, IDs
 - Slices: cuando necesitas una lista flexible.
 - Maps: cuando buscas acceso rápido por clave.
 
+## Qué vas a aprender aquí
+
+En este módulo vas a distinguir sintaxis y comportamiento de las colecciones más usadas de Go:
+
+- declaración de arrays
+- creación y crecimiento de slices
+- acceso e inserción en maps
+- iteración con `range`
+
+## Sintaxis clave
+
+```go
+weeklySales := [3]int{120, 95, 140}
+orders := []string{"A-100", "A-101"}
+orders = append(orders, "A-102")
+
+stock := map[string]int{
+	"SKU-1": 12,
+	"SKU-2": 4,
+}
+
+stock["SKU-3"] = 7
+```
+
+Qué debes notar:
+
+- `[3]int` es un array de tamaño fijo.
+- `[]string` es un slice.
+- `append` devuelve el slice actualizado.
+- Los maps se indexan con `map[clave]valor`.
+
+## Acceso seguro e iteración
+
+```go
+qty, ok := stock["SKU-2"]
+if ok {
+	fmt.Println("stock:", qty)
+}
+
+for index, orderID := range orders {
+	fmt.Println(index, orderID)
+}
+
+for sku, qty := range stock {
+	fmt.Println(sku, qty)
+}
+```
+
+Ideas importantes:
+
+- Al leer un map puedes usar el patrón `valor, ok`.
+- `range` devuelve índice y valor en slices.
+- En maps, `range` devuelve clave y valor.
+- El orden de iteración de un map no está garantizado.
+
 ## Buenas prácticas
 
 - Prefiere slices en la mayoría de casos.

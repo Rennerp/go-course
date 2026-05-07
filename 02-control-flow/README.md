@@ -12,6 +12,63 @@ Todo programa backend necesita validar entradas, decidir rutas, iterar coleccion
 
 Lo usarás al validar requests, procesar pedidos, aplicar reglas de negocio, construir retries y recorrer datos.
 
+## Qué vas a aprender aquí
+
+En este módulo vas a ver cómo se escribe la lógica condicional e iterativa en Go:
+
+- decisiones con `if` y `else`
+- selección por casos con `switch`
+- bucles con `for`
+- recorridos con `range`
+- cortes de flujo con `break` y `continue`
+
+## Sintaxis clave
+
+```go
+if total > 100 {
+	fmt.Println("envío gratis")
+} else {
+	fmt.Println("envío estándar")
+}
+
+if stock, ok := inventory["sku-1"]; ok && stock > 0 {
+	fmt.Println("disponible")
+}
+```
+
+Qué debes notar:
+
+- Go no usa paréntesis en la condición.
+- Puedes declarar variables dentro del `if`.
+- Las llaves son obligatorias, aunque el bloque tenga una sola línea.
+
+## `switch` y `for`
+
+```go
+switch status {
+case "pending":
+	fmt.Println("esperando pago")
+case "paid", "confirmed":
+	fmt.Println("listo para preparar")
+default:
+	fmt.Println("estado desconocido")
+}
+
+for i := 0; i < 3; i++ {
+	fmt.Println(i)
+}
+
+for _, orderID := range []string{"A-1", "A-2", "A-3"} {
+	fmt.Println(orderID)
+}
+```
+
+Ideas importantes:
+
+- `switch` en Go suele ser más limpio que muchos `if` encadenados.
+- Go solo tiene `for`; con él modelas `while`, contador y recorridos con `range`.
+- Si no necesitas una variable de `range`, usa `_`.
+
 ## Buenas prácticas
 
 - Usa condiciones simples y expresivas.
@@ -38,7 +95,7 @@ Hace más legible el código cuando hay varios casos posibles, por ejemplo estad
 
 ### `for`
 
-Es el único bucle de Go. Puede comportarse como `while`, loop clásico con contador o `range` sobre colecciones.
+Es el único bucle de Go. Puede comportarse como loop clásico con contador, como `while` o como `range` sobre colecciones.
 
 ### `break` y `continue`
 
